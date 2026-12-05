@@ -69,7 +69,7 @@ npm run db:migrate:remote
 npm run deploy
 ```
 
-It prints your live address, something like `https://manoj-portfolio.<your-subdomain>.workers.dev`. 🎉
+It prints your live address, something like `https://me.<your-subdomain>.workers.dev` (the Worker is named `me` in `wrangler.jsonc`). 🎉
 
 ---
 
