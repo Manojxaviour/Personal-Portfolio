@@ -29,6 +29,7 @@ export type Testimonial = {
   published: number;
   sort_order: number;
 };
+export type Photo = { id: number; image: string; thumb: string; caption: string; published: number; sort_order: number };
 export type Message = { id: number; name: string; email: string; message: string; is_read: number; created_at: string };
 
 export async function getSettings(): Promise<Settings> {
@@ -40,7 +41,7 @@ export async function getSettings(): Promise<Settings> {
 /** Everything the public home page needs, fetched in one round trip. */
 export async function getHomeContent() {
   const db = await getDB();
-  const [settings, categories, works, skills, services, clients, testimonials] = await db.batch([
+  const [settings, categories, works, skills, services, clients, testimonials, photos] = await db.batch([
     db.prepare("SELECT key, value FROM settings"),
     db.prepare("SELECT * FROM categories ORDER BY sort_order, id"),
     db.prepare("SELECT * FROM works WHERE published = 1 ORDER BY featured DESC, sort_order, id"),
@@ -48,6 +49,7 @@ export async function getHomeContent() {
     db.prepare("SELECT * FROM services ORDER BY sort_order, id"),
     db.prepare("SELECT * FROM clients ORDER BY sort_order, id"),
     db.prepare("SELECT * FROM testimonials WHERE published = 1 ORDER BY sort_order, id"),
+    db.prepare("SELECT * FROM photos WHERE published = 1 ORDER BY sort_order, id"),
   ]);
   return {
     settings: Object.fromEntries(
@@ -59,6 +61,7 @@ export async function getHomeContent() {
     services: services.results as Service[],
     clients: clients.results as Client[],
     testimonials: testimonials.results as Testimonial[],
+    photos: photos.results as Photo[],
   };
 }
 

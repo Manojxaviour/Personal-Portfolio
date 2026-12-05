@@ -6,6 +6,7 @@ import { Hero } from "@/components/site/hero";
 import { Marquee } from "@/components/site/marquee";
 import { SectionHeading } from "@/components/site/section-heading";
 import { WorkFolders } from "@/components/site/work-folders";
+import { About } from "@/components/site/about";
 import { Skills } from "@/components/site/skills";
 import { Services } from "@/components/site/services";
 import { Clients } from "@/components/site/clients";
@@ -26,12 +27,13 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
-  const { settings: s, categories, works, skills, services, clients, testimonials } = await getHomeContent();
+  const { settings: s, categories, works, skills, services, clients, testimonials, photos } = await getHomeContent();
 
   // Number only the sections that have content: 01, 02, 03…
   let n = 0;
   const next = () => String(++n).padStart(2, "0");
   const workNo = works.length ? next() : "";
+  const aboutNo = photos.length || s.about_text ? next() : "";
   const skillsNo = skills.length ? next() : "";
   const servicesNo = services.length ? next() : "";
   const clientsNo = clients.length ? next() : "";
@@ -55,6 +57,7 @@ export default async function Home() {
           </section>
         )}
 
+        <About s={s} photos={photos} number={aboutNo} />
         <Skills skills={skills} number={skillsNo} />
         <Services services={services} number={servicesNo} />
         <div className="bg-ink pb-6">

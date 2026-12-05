@@ -94,6 +94,21 @@ export const RESOURCES: Resource[] = [
     ],
   },
   {
+    key: "photos",
+    table: "photos",
+    label: "About photos",
+    singular: "Photo",
+    description: "Photos of you in the About me section. The first 4 show in the stack.",
+    titleField: "caption",
+    imageField: "thumb",
+    fields: [
+      { name: "image", label: "Photo", type: "image", required: true, thumbField: "thumb" },
+      { name: "caption", label: "Caption", type: "text", help: "A few words written under the photo, like a polaroid." },
+      { name: "published", label: "Published", type: "checkbox", help: "Untick to hide it from the site but keep it here." },
+      sort,
+    ],
+  },
+  {
     key: "clients",
     table: "clients",
     label: "Clients",
@@ -156,6 +171,14 @@ export const SETTINGS_GROUPS: { title: string; description?: string; fields: Fie
       { name: "hero_tagline", label: "Intro text", type: "textarea" },
       { name: "hero_image", label: "Hero photo", type: "image" },
       { name: "marquee", label: "Scrolling banner words", type: "text", help: "Comma separated." },
+    ],
+  },
+  {
+    title: "About me",
+    description: "Text next to your photos. Add the photos under About photos.",
+    fields: [
+      { name: "about_heading", label: "Heading", type: "text" },
+      { name: "about_text", label: "Text", type: "textarea", help: "Leave an empty line between paragraphs." },
     ],
   },
   {
