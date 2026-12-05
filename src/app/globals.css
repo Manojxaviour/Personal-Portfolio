@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f4f1ea;
+  --color-paper-2: #ebe6db;
+  --color-ink: #14110f;
+  --color-muted: #6b655c;
+  --color-violet: #6c4bff;
+  --color-tomato: #ff5a36;
+  --color-sun: #ffc83d;
+  --color-mint: #2fd39a;
+  --color-sky: #3d7bff;
+  --color-pink: #ff8ad8;
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-blob: 2.25rem;
+
+  --animate-marquee: marquee var(--marquee-duration, 38s) linear infinite;
+  --animate-spin-slow: spin 16s linear infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    /* Tilted marquees and spinning bursts poke past the edges; clip them so the page never scrolls sideways. */
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-violet);
+    color: white;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-violet);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@utility font-wide {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125;
+}
+
+@utility font-condensed {
+  font-stretch: 75%;
+  font-variation-settings: "wdth" 75;
+}
+
+/* Fine dotted grid, like the design-board backgrounds in the references. */
+@utility bg-dots {
+  background-image: radial-gradient(color-mix(in oklab, var(--color-ink) 14%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Fade-up when sections scroll into view (see components/reveal.tsx). */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .animate-marquee, .animate-spin-slow { animation: none; }
+}

@@ -1,0 +1,39 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "manoj-portfolio",
+	"main": ".open-next/worker.js",
+	"compatibility_date": "2026-11-01",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"observability": { "enabled": true },
+
+	// All site content (text, works, clients, messages…) lives in this database.
+	// After `npx wrangler d1 create portfolio-db`, paste the id it prints below.
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "portfolio-db",
+			"database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
+			"migrations_dir": "migrations"
+		}
+	],
+
+	// Images you upload from the CMS are stored here.
+	// Create it once with `npx wrangler r2 bucket create portfolio-media`.
+	"r2_buckets": [
+		{
+			"binding": "MEDIA",
+			"bucket_name": "portfolio-media"
+		}
+	],
+
+	"vars": {
+		// Cloudflare Access protects /admin. Fill these in after setting up Access
+		// (see SETUP.md). While they are empty, the deployed CMS refuses everyone.
+		"ACCESS_TEAM_DOMAIN": "",
+		"ACCESS_AUD": ""
+	}
+}

@@ -1,0 +1,107 @@
+-- Content carried over from the old static site. Edit it all from /admin.
+
+INSERT INTO settings (key, value) VALUES
+
+  ('site_title', 'Manoj Xaviour | Graphic Designer, Video Editor & Frontend Developer'),
+  ('site_description', 'I help creators and startups grow with scroll-stopping visuals and clean, modern websites.'),
+  ('name', 'Manoj Xaviour'),
+  ('roles', 'Video Editor, Frontend Developer, Graphic Designer'),
+  ('hero_tagline', 'I help creators and startups grow with scroll-stopping visuals and clean, modern websites. Let’s create something amazing together!'),
+  ('hero_image', '/media/site/banner-image.webp'),
+  ('availability', 'Available for freelance work'),
+  ('marquee', 'Video Editing, Graphic Design, Frontend Development, Posters, Photography, Logos'),
+  ('about', ''),
+  ('contact_kicker', 'Quick Contact'),
+  ('contact_heading', 'Leave a Message'),
+  ('contact_text', 'Have a project in mind or want to collaborate? Feel free to reach out — I’d love to hear from you.'),
+  ('footer_text', 'Just feel free to contact if you wanna service, or simply have a conversation.'),
+  ('email', 'manojxaviour6@gmail.com'),
+  ('whatsapp', 'https://wa.me/919384196708'),
+  ('pinterest', 'https://pin.it/6nFa8ngl9'),
+  ('linkedin', 'https://www.linkedin.com/in/manoj-kanagaraj/'),
+  ('github', 'https://github.com/manojxaviour'),
+  ('instagram', ''),
+  ('behance', ''),
+  ('youtube', ''),
+  ('emailjs_public_key', 'q-62815IOq_6Qf_LV'),
+  ('emailjs_service_id', 'service_erkdujo'),
+  ('emailjs_template_id', 'template_53ltrtr'),
+  ('meta_pixel_id', '1827310858560271');
+
+INSERT INTO categories (id, name, slug, color, sort_order) VALUES
+  (1, 'Graphic Design', 'graphic-design', 'violet', 1),
+  (2, 'Photography', 'photography', 'sky', 2),
+  (3, 'Logos', 'logos', 'tomato', 3);
+
+INSERT INTO works (title, category_id, image, thumb, published, sort_order) VALUES
+  ('Poster 1', 1, '/media/works/poster-1.webp', '/media/works/thumb/poster-1.webp', 1, 1),
+  ('Poster 2', 1, '/media/works/poster-2.webp', '/media/works/thumb/poster-2.webp', 1, 2),
+  ('Poster 3', 1, '/media/works/poster-3.webp', '/media/works/thumb/poster-3.webp', 1, 3),
+  ('Poster 4', 1, '/media/works/poster-4.webp', '/media/works/thumb/poster-4.webp', 1, 4),
+  ('Poster 5', 1, '/media/works/poster-5.webp', '/media/works/thumb/poster-5.webp', 1, 5),
+  ('Poster 6', 1, '/media/works/poster-6.webp', '/media/works/thumb/poster-6.webp', 1, 6),
+  ('Poster 7', 1, '/media/works/poster-7.webp', '/media/works/thumb/poster-7.webp', 1, 7),
+  ('Poster 8', 1, '/media/works/poster-8.webp', '/media/works/thumb/poster-8.webp', 1, 8),
+  ('Poster 9', 1, '/media/works/poster-9.webp', '/media/works/thumb/poster-9.webp', 1, 9),
+  ('Poster 10', 1, '/media/works/poster-10.webp', '/media/works/thumb/poster-10.webp', 1, 10),
+  ('Poster 11', 1, '/media/works/poster-11.webp', '/media/works/thumb/poster-11.webp', 1, 11),
+  ('Poster 12', 1, '/media/works/poster-12.webp', '/media/works/thumb/poster-12.webp', 1, 12),
+  ('Poster 13', 1, '/media/works/poster-13.webp', '/media/works/thumb/poster-13.webp', 1, 13),
+  ('Poster 14', 1, '/media/works/poster-14.webp', '/media/works/thumb/poster-14.webp', 1, 14),
+  ('Poster 15', 1, '/media/works/poster-15.webp', '/media/works/thumb/poster-15.webp', 1, 15),
+  ('Poster 16', 1, '/media/works/poster-16.webp', '/media/works/thumb/poster-16.webp', 1, 16),
+  ('Poster 17', 1, '/media/works/poster-17.webp', '/media/works/thumb/poster-17.webp', 1, 17),
+  ('Poster 18', 1, '/media/works/poster-18.webp', '/media/works/thumb/poster-18.webp', 1, 18),
+  ('Poster 19', 1, '/media/works/poster-19.webp', '/media/works/thumb/poster-19.webp', 1, 19),
+  ('Poster 20', 1, '/media/works/poster-20.webp', '/media/works/thumb/poster-20.webp', 1, 20),
+  ('Poster 21', 1, '/media/works/poster-21.webp', '/media/works/thumb/poster-21.webp', 1, 21),
+  ('Poster 22', 1, '/media/works/poster-22.webp', '/media/works/thumb/poster-22.webp', 1, 22),
+  ('Photo 1', 2, '/media/works/photo-1.webp', '/media/works/thumb/photo-1.webp', 1, 23),
+  ('Photo 2', 2, '/media/works/photo-2.webp', '/media/works/thumb/photo-2.webp', 1, 24),
+  ('Photo 3', 2, '/media/works/photo-3.webp', '/media/works/thumb/photo-3.webp', 1, 25),
+  ('Photo 4', 2, '/media/works/photo-4.webp', '/media/works/thumb/photo-4.webp', 1, 26),
+  ('Photo 5', 2, '/media/works/photo-5.webp', '/media/works/thumb/photo-5.webp', 1, 27),
+  ('Photo 6', 2, '/media/works/photo-6.webp', '/media/works/thumb/photo-6.webp', 1, 28),
+  ('Photo 7', 2, '/media/works/photo-7.webp', '/media/works/thumb/photo-7.webp', 1, 29),
+  ('Photo 8', 2, '/media/works/photo-8.webp', '/media/works/thumb/photo-8.webp', 1, 30),
+  ('Photo 9', 2, '/media/works/photo-9.webp', '/media/works/thumb/photo-9.webp', 1, 31),
+  ('Photo 10', 2, '/media/works/photo-10.webp', '/media/works/thumb/photo-10.webp', 1, 32),
+  ('Photo 11', 2, '/media/works/photo-11.webp', '/media/works/thumb/photo-11.webp', 1, 33),
+  ('Photo 12', 2, '/media/works/photo-12.webp', '/media/works/thumb/photo-12.webp', 1, 34),
+  ('Photo 13', 2, '/media/works/photo-13.webp', '/media/works/thumb/photo-13.webp', 1, 35),
+  ('Butterfly', 2, '/media/works/butterfly.webp', '/media/works/thumb/butterfly.webp', 1, 36),
+  ('Cat', 2, '/media/works/cat.webp', '/media/works/thumb/cat.webp', 1, 37),
+  ('Easter', 2, '/media/works/easter.webp', '/media/works/thumb/easter.webp', 1, 38),
+  ('Foggy Nature II', 2, '/media/works/nature-foggy-2.webp', '/media/works/thumb/nature-foggy-2.webp', 1, 39),
+  ('Foggy Nature', 2, '/media/works/nature-foggy.webp', '/media/works/thumb/nature-foggy.webp', 1, 40),
+  ('Nature at Night', 2, '/media/works/nature-night-1.webp', '/media/works/thumb/nature-night-1.webp', 1, 41),
+  ('Nature', 2, '/media/works/nature.webp', '/media/works/thumb/nature.webp', 1, 42),
+  ('Logo Designs', 3, '/media/works/logo-designs.webp', '/media/works/thumb/logo-designs.webp', 1, 43),
+  ('Sample Logo', 3, '/media/works/sample-logo-1.webp', '/media/works/thumb/sample-logo-1.webp', 1, 44),
+  ('Behance Cover', 1, '/media/works/behance-01.webp', '/media/works/thumb/behance-01.webp', 0, 45),
+  ('Certificate of Appreciation', 1, '/media/works/certificate-of-appreciation-2.webp', '/media/works/thumb/certificate-of-appreciation-2.webp', 0, 46),
+  ('Farewell', 1, '/media/works/farewell.webp', '/media/works/thumb/farewell.webp', 0, 47),
+  ('LinkedIn Banner', 1, '/media/works/linkedin-banner.webp', '/media/works/thumb/linkedin-banner.webp', 0, 48),
+  ('Logo Sample', 3, '/media/works/logo-sample-01.webp', '/media/works/thumb/logo-sample-01.webp', 0, 49),
+  ('Sunrise', 2, '/media/works/sunrise-1.webp', '/media/works/thumb/sunrise-1.webp', 0, 50),
+  ('Sunset', 2, '/media/works/sunset-1.webp', '/media/works/thumb/sunset-1.webp', 0, 51),
+  ('Sunset II', 2, '/media/works/unset-2.webp', '/media/works/thumb/unset-2.webp', 0, 52),
+  ('Sunset III', 2, '/media/works/sunset-3.webp', '/media/works/thumb/sunset-3.webp', 0, 53),
+  ('Sunset IV', 2, '/media/works/sunset-4.webp', '/media/works/thumb/sunset-4.webp', 0, 54);
+
+INSERT INTO skills (title, tools, icon, color, sort_order) VALUES
+  ('Graphic Designer', 'Adobe Illustrator, Adobe Photoshop, Canva, Figma', '/media/site/graphic-designer.webp', 'violet', 1),
+  ('Frontend Developer', 'Bootstrap, Tailwind, JavaScript, React.js', '/media/site/coding.webp', 'mint', 2),
+  ('Video Editor', 'CapCut', '/media/site/video-editing.webp', 'tomato', 3);
+
+INSERT INTO services (title, description, icon, color, sort_order) VALUES
+  ('Video Editing', 'Transform raw footage into clean, engaging videos that tell your story. I edit reels, shorts, and long-format content for YouTube, podcasts, and films — with smooth transitions, synced audio, and color-balanced visuals.', 'clapperboard', 'sky', 1),
+  ('Graphic Designing', 'Eye-catching designs that make people stop scrolling. I design posters, thumbnails, and carousels that match your brand’s voice — perfect for creators, startups, and local businesses.', 'brush', 'sun', 2),
+  ('Frontend Development', 'Modern, responsive, and fast websites built using React.js, Bootstrap, and Tailwind CSS. From static pages to dynamic web apps — I handle design, code, and deployment on Netlify or Vercel.', 'code', 'pink', 3);
+
+INSERT INTO clients (name, url, logo, sort_order) VALUES
+  ('Rexcoders', 'https://rexcoders.online/', '/media/clients/rexcoders.webp', 1),
+  ('Rexhive', 'https://www.instagram.com/rexhive.official/', '/media/clients/rexhive.webp', 2),
+  ('Rexknar', 'https://www.rexknar.com', '/media/clients/rexknar.webp', 3),
+  ('JS Mavens', 'https://www.instagram.com/js_mavens/', '/media/clients/jsmavens-logo.webp', 4),
+  ('Baap Store Tamil', 'https://www.youtube.com/@baapstoredropshipping-tami8566', '/media/clients/bapp-store-tamil.webp', 5);
