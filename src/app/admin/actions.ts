@@ -42,7 +42,7 @@ function clean(field: Field, raw: FormDataEntryValue | null): string | number | 
   }
 }
 
-/** Removes a file from R2 if it was uploaded through the CMS. */
+/** Removes a file from storage if it was uploaded through the CMS. */
 async function deleteUpload(url: unknown) {
   if (typeof url !== "string" || !url.startsWith("/uploads/")) return;
   const env = await getEnv();
@@ -179,7 +179,7 @@ export async function deleteMessage(id: number) {
 }
 
 /**
- * Stores an image (already resized to WebP in the browser) in R2.
+ * Stores an image (already resized to WebP in the browser) in Workers KV.
  * Returns the public URLs of the full image and its thumbnail.
  */
 export async function uploadImage(form: FormData): Promise<{ url?: string; thumb?: string; error?: string }> {
@@ -193,9 +193,7 @@ export async function uploadImage(form: FormData): Promise<{ url?: string; thumb
     if (!ext) return { error: "Please upload a JPG, PNG, WebP or GIF image." };
     if (file.size > MAX_UPLOAD) return { error: "That image is over 10 MB." };
     const key = `${crypto.randomUUID()}${name === "thumb" ? "-thumb" : ""}.${ext}`;
-    await env.MEDIA.put(key, await file.arrayBuffer(), {
-      httpMetadata: { contentType: file.type, cacheControl: "public, max-age=31536000, immutable" },
-    });
+    await env.MEDIA.put(key, await file.arrayBuffer(), { metadata: { contentType: file.type } });
     out[name === "file" ? "url" : "thumb"] = `/uploads/${key}`;
   }
   if (!out.url) return { error: "No image received." };

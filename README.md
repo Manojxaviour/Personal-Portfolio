@@ -1,6 +1,6 @@
 # Manoj Xaviour: Portfolio
 
-A colorful portfolio with a built-in CMS. It uses Next.js and runs on Cloudflare Workers, with D1 for content, R2 for uploads and Cloudflare Access for the admin login.
+A colorful portfolio with a built-in CMS. It uses Next.js and runs on Cloudflare Workers, with D1 for content, Workers KV for uploads and Cloudflare Access for the admin login.
 
 ```powershell
 npm install

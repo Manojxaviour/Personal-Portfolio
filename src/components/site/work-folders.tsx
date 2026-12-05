@@ -55,7 +55,7 @@ export function WorkFolders({ works, categories }: { works: Work[]; categories: 
 
                 <div className="relative z-10">
                   {/* Size follows the card width so long names like "Photography" fit on one line. */}
-                  <h3 className="font-wide text-[min(7.5vw,2.25rem)] font-black uppercase leading-[0.9] tracking-tight break-words sm:text-[min(3.5vw,2.25rem)] lg:text-[min(2.6vw,2.5rem)]">
+                  <h3 className="font-wide text-[min(7.5vw,2.25rem)] font-black uppercase leading-[0.9] tracking-tight break-words hyphens-auto sm:text-[min(3.5vw,2.25rem)] lg:text-[min(2.6vw,2.1rem)]">
                     {c.name}
                   </h3>
                   <p className="mt-2 text-sm font-semibold opacity-75">

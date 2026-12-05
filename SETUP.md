@@ -5,7 +5,7 @@ Your portfolio is a **Next.js** app that runs on **Cloudflare Workers**.
 | Piece | What it does |
 | --- | --- |
 | **D1** (Cloudflare's database) | Stores all text and content: hero, skills, services, works, clients, testimonials, settings, contact messages. |
-| **R2** (Cloudflare's file storage) | Stores images you upload from the CMS. |
+| **Workers KV** (Cloudflare's key-value storage, free with no card) | Stores images you upload from the CMS. |
 | **Cloudflare Access** | Guards `/admin`. Only your email can get in, using a one-time code. |
 | `public/media/` | The images from your old site, already resized to WebP. |
 | `legacy/` | Your old HTML site, kept for reference. |
@@ -47,15 +47,15 @@ npx wrangler login
 npx wrangler d1 create portfolio-db
 ```
 
-Open `wrangler.jsonc` and replace `REPLACE_WITH_YOUR_D1_DATABASE_ID` with that id.
+Open `wrangler.jsonc` and put that id in `database_id`. (Already done for your account.)
 
-**c. Create the image bucket.**
+**c. Create the image storage.**
 
 ```powershell
-npx wrangler r2 bucket create portfolio-media
+npx wrangler kv namespace create MEDIA
 ```
 
-If Cloudflare says R2 isn't enabled yet, open **R2 Object Storage** in the dashboard once and accept the free plan, then run the command again.
+Put the id it prints in `kv_namespaces` in `wrangler.jsonc`. (Already done for your account.)
 
 **d. Put your content into the live database.**
 

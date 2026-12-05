@@ -16,17 +16,17 @@
 		{
 			"binding": "DB",
 			"database_name": "portfolio-db",
-			"database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
+			"database_id": "30849aee-9a42-4afd-a5cf-22aa4150656e",
 			"migrations_dir": "migrations"
 		}
 	],
 
-	// Images you upload from the CMS are stored here.
-	// Create it once with `npx wrangler r2 bucket create portfolio-media`.
-	"r2_buckets": [
+	// Images you upload from the CMS are stored here (Workers KV: free, no card needed).
+	// Create it once with `npx wrangler kv namespace create MEDIA` and paste the id below.
+	"kv_namespaces": [
 		{
 			"binding": "MEDIA",
-			"bucket_name": "portfolio-media"
+			"id": "bb0d6017d0a84a679e91a3387c11c635"
 		}
 	],
 
