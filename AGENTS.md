@@ -20,5 +20,5 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 - Deploy target is Cloudflare Workers via `@opennextjs/cloudflare`. **Next.js is pinned to 16.4.6**: 16.5.0 builds but every request 500s under OpenNext 1.20.19 (`Dynamic require of functions-config-manifest.json`). Verify with `npm run preview` before upgrading.
 - `cacheComponents` is intentionally off; pages use `dynamic = "force-dynamic"` and read D1 on every request.
-- Admin auth = Cloudflare Access JWT check in `src/lib/auth.ts`. Every admin page and server action must call `getAdmin()`/`requireAdmin()`.
+- Admin auth = emailed one-time code + HMAC-signed session cookie (`src/app/login`, `src/lib/session.ts`; secrets `SESSION_SECRET`, `EMAILJS_PRIVATE_KEY`), with an optional Cloudflare Access JWT check, both in `src/lib/auth.ts`. Every admin page and server action must call `getAdmin()`/`requireAdmin()`.
 - CMS forms/actions are generated from `src/lib/resources.ts`.

@@ -1,27 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ExternalLink, Gauge, Inbox, Settings2 } from "lucide-react";
+import { redirect } from "next/navigation";
+import { ExternalLink, Gauge, Inbox, LogOut, Settings2 } from "lucide-react";
 import { getAdmin } from "@/lib/auth";
 import { getDB } from "@/lib/cf";
 import { RESOURCES } from "@/lib/resources";
+import { signOut } from "../login/actions";
 
 export const metadata: Metadata = { title: "CMS", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const admin = await getAdmin();
-  if (!admin) {
-    return (
-      <main className="grid min-h-screen place-items-center bg-paper p-6">
-        <div className="max-w-md rounded-3xl bg-white p-8 text-center shadow">
-          <h1 className="font-wide mb-3 text-2xl font-black uppercase">No access</h1>
-          <p className="text-muted">
-            The CMS is protected by Cloudflare Access. Open <strong>/admin</strong> on your live site and sign in with the email code Cloudflare sends you.
-          </p>
-        </div>
-      </main>
-    );
-  }
+  if (!admin) redirect("/login");
 
   const db = await getDB();
   const unread = (await db.prepare("SELECT COUNT(*) AS n FROM messages WHERE is_read = 0").first<{ n: number }>())?.n ?? 0;
@@ -59,7 +50,11 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             <ExternalLink className="size-4" /> View site
           </a>
         </nav>
-        <p className="mt-6 hidden truncate px-3 text-xs text-muted lg:block">Signed in as {admin.email}</p>
+        <form action={signOut} className="mt-2 lg:mt-6">
+          <button className={`${link} w-full`}>
+            <LogOut className="size-4" /> Sign out
+          </button>
+        </form>
       </aside>
       <main className="min-w-0 p-4 sm:p-8 lg:p-10">{children}</main>
     </div>

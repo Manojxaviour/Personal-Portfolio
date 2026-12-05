@@ -2,11 +2,13 @@ import "server-only";
 import { headers } from "next/headers";
 import { createRemoteJWKSet, jwtVerify } from "jose";
 import { getEnv } from "./cf";
+import { hasValidSession } from "./session";
 
-// Cloudflare Access sits in front of /admin and asks for a one-time code sent to
-// your email. When you pass, Cloudflare adds a signed token (a JWT) to every
-// request. We check that token here, so even a request that somehow skipped
-// Access is refused.
+// Two ways to be signed in to the CMS:
+// 1. The built-in login (/login): a 6-digit code is emailed to you, and a signed
+//    cookie keeps you signed in. See src/lib/session.ts and src/app/login.
+// 2. Cloudflare Access (optional, if you set it up later): Cloudflare adds a
+//    signed token (a JWT) to every request, which we verify here.
 
 const jwksCache = new Map<string, ReturnType<typeof createRemoteJWKSet>>();
 
@@ -16,10 +18,12 @@ export async function getAdmin(): Promise<Admin | null> {
   // `next dev` on your own computer: no Cloudflare Access in front, so allow.
   if (process.env.NODE_ENV === "development") return { email: "local-dev" };
 
+  if (await hasValidSession()) return { email: "owner" };
+
   const env = await getEnv();
   const team = String(env.ACCESS_TEAM_DOMAIN ?? "").replace(/^https?:\/\//, "").replace(/\/$/, "");
   const aud = String(env.ACCESS_AUD ?? "");
-  if (!team || !aud) return null; // Not configured yet: refuse everyone.
+  if (!team || !aud) return null; // Access not set up: only the login above works.
 
   const token = (await headers()).get("cf-access-jwt-assertion");
   if (!token) return null;

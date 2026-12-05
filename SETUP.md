@@ -6,7 +6,7 @@ Your portfolio is a **Next.js** app that runs on **Cloudflare Workers**.
 | --- | --- |
 | **D1** (Cloudflare's database) | Stores all text and content: hero, skills, services, works, clients, testimonials, settings, contact messages. |
 | **Workers KV** (Cloudflare's key-value storage, free with no card) | Stores images you upload from the CMS. |
-| **Cloudflare Access** | Guards `/admin`. Only your email can get in, using a one-time code. |
+| **Built-in login** (`/login`) | Guards `/admin`. A one-time code is emailed to you through EmailJS. |
 | `public/media/` | The images from your old site, already resized to WebP. |
 | `legacy/` | Your old HTML site, kept for reference. |
 
@@ -73,35 +73,43 @@ It prints your live address, something like `https://manoj-portfolio.<your-subdo
 
 ---
 
-## 3. Lock the CMS with Cloudflare Access
+## 3. Signing in to the CMS
 
-Until this is done, the live `/admin` shows **No access** to everyone (including you). That's intentional.
+Open `https://…workers.dev/admin` (or `/login`) and press **Email me a code**. A 6-digit code arrives in your inbox through EmailJS. Type it in and you stay signed in for 30 days on that browser. **Sign out** is at the bottom of the CMS menu.
 
-1. In the Cloudflare dashboard, open **Zero Trust**. The first time, it asks you to pick a **team name** (for example `manoj`) and the **Free** plan. Your team domain will be `manoj.cloudflareaccess.com`.
-2. Go to **Access → Applications → Add an application → Self-hosted**.
-3. **Application name:** `Portfolio CMS`.
-4. **Public hostname / destination:**
-   - Domain: `manoj-portfolio.<your-subdomain>.workers.dev` (your live address, without `https://`)
-   - Path: `admin`
-   - If it lets you add a second destination, add the same hostname with path `admin/*` too.
-5. **Policy:** Action **Allow**, include **Emails** → `your Gmail address`. Save.
-6. Open the application again → **Edit** → copy the **Application Audience (AUD) Tag**.
-7. In `wrangler.jsonc`, fill in:
-   ```jsonc
-   "ACCESS_TEAM_DOMAIN": "manoj.cloudflareaccess.com",
-   "ACCESS_AUD": "the long AUD tag you copied"
-   ```
-8. Deploy again:
+How it stays safe:
+
+- The code always goes to the inbox set in your EmailJS template, never to an address someone types, so strangers can't get one.
+- A code works once, expires after 10 minutes and allows 5 wrong guesses. At most one code per minute and 5 per hour can be sent.
+- Your sign-in is a cookie signed with `SESSION_SECRET`, a secret stored only in Cloudflare. Every CMS page and every save checks it.
+
+### One-time setup: let the site send the code email
+
+The server sends the email through EmailJS's API, which needs your EmailJS **private key**:
+
+1. Sign in at [emailjs.com](https://dashboard.emailjs.com) → **Account** → **Security**.
+2. Turn on **Allow EmailJS API for non-browser applications** and save.
+3. On the same page, copy your **Private Key**.
+4. In this folder, run the command below and paste the key when it asks (the key is stored in Cloudflare, not in your code):
 
    ```powershell
-   npm run deploy
+   npx wrangler secret put EMAILJS_PRIVATE_KEY
    ```
 
-Now open `https://…workers.dev/admin`. Cloudflare asks for your email, sends you a code, and lets you in.
+The change applies right away; no redeploy needed.
 
-**Don't** use the one-click "Protect this Worker behind Access" toggle on the Worker's page. That locks the *whole* site, not just `/admin`.
+### Secrets the site uses
 
-Two layers keep the CMS safe: Cloudflare blocks anyone who isn't you, and the app itself checks Cloudflare's signed login token on every CMS page and every save. If the token is missing or fake, it refuses.
+| Secret | What it is | How to change it |
+| --- | --- | --- |
+| `SESSION_SECRET` | Signs your sign-in cookie. Already set. | Run `npx wrangler secret put SESSION_SECRET` with a new long random value. This signs everyone out. |
+| `EMAILJS_PRIVATE_KEY` | Lets the server send the code email. | See above. |
+
+For local testing with `npm run preview`, put both in a `.dev.vars` file (it's git-ignored). `npm run dev` skips the login entirely.
+
+### Optional: Cloudflare Access instead
+
+If you later set up Cloudflare Zero Trust (it may ask for a card even on the Free plan), you can also put Access in front of `/admin`: add a **Self-hosted** application for your workers.dev hostname with path `admin`, allow your email, then put the team domain and **AUD tag** into `ACCESS_TEAM_DOMAIN` and `ACCESS_AUD` in `wrangler.jsonc` and deploy. The site accepts either sign-in.
 
 ---
 
